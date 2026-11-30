@@ -155,6 +155,7 @@ flowchart LR
 | Testy | Jest |
 | Środowisko | Docker Compose |
 | Automatyzacja | GitHub Actions |
+| Infrastruktura chmurowa | AWS CDK, ECS Fargate, RDS PostgreSQL, ElastiCache, S3 i CloudFront |
 
 Kod frontendu ma architekturę feature-based. Warstwa prezentacji, komunikacja z API, komponenty współdzielone i typy domenowe pozostają rozdzielone, a `App.tsx` pełni wyłącznie funkcję punktu kompozycji aplikacji.
 
@@ -170,20 +171,28 @@ Nie trzeba instalować lokalnie Node.js, PostgreSQL ani Redis.
 
 ### Start projektu
 
-```bash
-cp .env.example .env
-docker compose up --build
+```powershell
+Copy-Item .env.example .env
+docker compose up -d --build
 ```
 
-W systemie Windows plik można również skopiować ręcznie jako `.env`.
+W systemach Linux i macOS odpowiednikiem pierwszego polecenia jest `cp .env.example .env`.
 
 Po zbudowaniu kontenerów dostępne są:
 
 - aplikacja: [http://localhost:5173](http://localhost:5173),
 - API: [http://localhost:3000](http://localhost:3000),
-- health-check: [http://localhost:3000/health](http://localhost:3000/health).
+- health-check: [http://localhost:3000/api/health](http://localhost:3000/api/health).
 
-Przy pierwszym uruchomieniu backend wykonuje migracje i przygotowuje dane początkowe. Następnie należy utworzyć konto, zalogować się i nadać imię bohaterowi.
+Backend automatycznie wykonuje migracje i przygotowuje dane początkowe. Można utworzyć własne konto gracza albo skorzystać z konta demonstracyjnego administratora.
+
+### Konto demonstracyjne dla promotora
+
+- login: `tester1@etheria.local`
+- hasło: `Gryf!9274Tester1`
+- uprawnienia: `ADMIN`
+
+Konto jest przeznaczone wyłącznie do lokalnej prezentacji. Po zalogowaniu otwiera panel administracyjny. W środowisku publicznym należy wyłączyć automatyczny seed lub zmienić dane dostępowe.
 
 ### Zatrzymanie projektu
 
@@ -241,4 +250,4 @@ Workflow CI znajduje się w [`.github/workflows/ci.yml`](.github/workflows/ci.ym
 
 ## Status projektu
 
-Projekt jest aktywnie rozwijany. Aktualny zakres tworzy grywalną pętlę: rozwój bohatera → zdobywanie wyposażenia → ulepszanie przedmiotów → wyprawy i zlecenia → arena oraz rywalizacja bractw → rozwój posiadłości.
+Projekt zawiera kompletną lokalną konfigurację Docker Compose, automatyczne migracje i dane startowe, testy CI oraz infrastrukturę AWS opisaną w CDK. Aktualny zakres tworzy grywalną pętlę: rozwój bohatera → zdobywanie wyposażenia → ulepszanie przedmiotów → wyprawy i zlecenia → arena oraz rywalizacja bractw → rozwój posiadłości.

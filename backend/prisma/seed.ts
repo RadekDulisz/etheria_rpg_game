@@ -7,9 +7,11 @@ import {
   ItemRarity,
   Prisma,
   PrismaClient,
+  Role,
   SlotGroup,
   WeaponType,
 } from '@prisma/client';
+import * as argon2 from 'argon2';
 import { Pool } from 'pg';
 
 const connectionString = process.env.DATABASE_URL;
@@ -760,6 +762,17 @@ async function seedBots(): Promise<void> {
   }
 }
 
+async function seedDemoAdmin(): Promise<void> {
+  const email = 'tester1@etheria.local';
+  const passwordHash = await argon2.hash('Gryf!9274Tester1', { type: argon2.argon2id });
+
+  await prisma.user.upsert({
+    where: { email },
+    update: { passwordHash, role: Role.ADMIN, deletedAt: null },
+    create: { email, passwordHash, role: Role.ADMIN },
+  });
+}
+
 async function main(): Promise<void> {
   const duplicateNames = items
     .map((item) => item.name)
@@ -837,6 +850,7 @@ async function main(): Promise<void> {
   }
 
   await seedBots();
+  await seedDemoAdmin();
   console.log(`Dodano ${items.length} autorskich przedmiotów i przykładowych przeciwników PvE.`);
 }
 

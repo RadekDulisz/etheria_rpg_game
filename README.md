@@ -186,13 +186,13 @@ Po zbudowaniu kontenerów dostępne są:
 
 Backend automatycznie wykonuje migracje i przygotowuje dane początkowe. Można utworzyć własne konto gracza albo skorzystać z konta demonstracyjnego administratora.
 
-### Konto demonstracyjne dla promotora
+### Konto demonstracyjne
 
 - login: `tester1@etheria.local`
 - hasło: `Gryf!9274Tester1`
 - uprawnienia: `ADMIN`
 
-Konto jest przeznaczone wyłącznie do lokalnej prezentacji. Po zalogowaniu otwiera panel administracyjny. W środowisku publicznym należy wyłączyć automatyczny seed lub zmienić dane dostępowe.
+Konto jest przeznaczone wyłącznie do lokalnej prezentacji. Po zalogowaniu otwiera panel administracyjny.
 
 ### Zatrzymanie projektu
 

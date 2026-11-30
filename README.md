@@ -184,15 +184,16 @@ Po zbudowaniu kontenerów dostępne są:
 - API: [http://localhost:3000](http://localhost:3000),
 - health-check: [http://localhost:3000/api/health](http://localhost:3000/api/health).
 
-Backend automatycznie wykonuje migracje i przygotowuje dane początkowe. Można utworzyć własne konto gracza albo skorzystać z konta demonstracyjnego administratora.
+Backend automatycznie wykonuje migracje i przygotowuje dane początkowe. Można utworzyć własne konto albo skorzystać z gotowego konta demonstracyjnego gracza.
 
 ### Konto demonstracyjne
 
 - login: `tester1@etheria.local`
 - hasło: `Gryf!9274Tester1`
-- uprawnienia: `ADMIN`
+- postać: `Tester1`
+- dodatkowy dostęp: panel „Narzędzia mistrza gry”
 
-Konto jest przeznaczone wyłącznie do lokalnej prezentacji. Po zalogowaniu otwiera panel administracyjny.
+Konto działa jak zwykłe konto gracza i otwiera pełny interfejs rozgrywki. Dodatkowy panel testowy pozwala przygotować postać do prezentacji, między innymi zmieniać poziom, złoto, reputację, zdrowie i zasoby. Konto jest przeznaczone wyłącznie do lokalnego środowiska demonstracyjnego.
 
 ### Zatrzymanie projektu
 

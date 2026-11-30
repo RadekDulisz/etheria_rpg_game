@@ -762,14 +762,29 @@ async function seedBots(): Promise<void> {
   }
 }
 
-async function seedDemoAdmin(): Promise<void> {
+async function seedDemoPlayer(): Promise<void> {
   const email = 'tester1@etheria.local';
   const passwordHash = await argon2.hash('Gryf!9274Tester1', { type: argon2.argon2id });
 
-  await prisma.user.upsert({
-    where: { email },
-    update: { passwordHash, role: Role.ADMIN, deletedAt: null },
-    create: { email, passwordHash, role: Role.ADMIN },
+  await prisma.$transaction(async (tx) => {
+    const user = await tx.user.upsert({
+      where: { email },
+      update: { passwordHash, role: Role.PLAYER, deletedAt: null },
+      create: { email, passwordHash, role: Role.PLAYER },
+    });
+
+    const character = await tx.character.findUnique({ where: { userId: user.id } });
+    if (character) return;
+
+    const combatant = await tx.combatant.create({ data: { type: 'PLAYER' } });
+    await tx.combatantStats.create({ data: { combatantId: combatant.id } });
+    await tx.character.create({
+      data: {
+        userId: user.id,
+        combatantId: combatant.id,
+        name: 'Tester1',
+      },
+    });
   });
 }
 
@@ -850,7 +865,7 @@ async function main(): Promise<void> {
   }
 
   await seedBots();
-  await seedDemoAdmin();
+  await seedDemoPlayer();
   console.log(`Dodano ${items.length} autorskich przedmiotów i przykładowych przeciwników PvE.`);
 }
 

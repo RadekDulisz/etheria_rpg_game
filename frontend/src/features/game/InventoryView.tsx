@@ -3,7 +3,6 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ActionToast } from '../../components/ui/ActionToast';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { CurrencyAmount } from '../../components/ui/CurrencyAmount';
-import { GamePanel } from '../../components/ui/GamePanel';
 import { SectionTitle } from '../../components/ui/SectionTitle';
 import { equipItem, sellItem, unequipItem } from '../../api/inventory.api';
 import type {

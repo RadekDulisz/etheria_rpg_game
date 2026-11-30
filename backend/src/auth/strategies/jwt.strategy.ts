@@ -5,11 +5,11 @@ import type { Request } from 'express';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 import { JwtPayload } from '../interfaces/jwt-payload.interface';
 
-/**
- * Access token jest przekazywany w httpOnly cookie (nie w naglowku
- * Authorization), wiec potrzebny jest wlasny ekstraktor zamiast
- * domyslnego ExtractJwt.fromAuthHeaderAsBearerToken().
- */
+
+
+
+
+
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
   constructor(configService: ConfigService) {

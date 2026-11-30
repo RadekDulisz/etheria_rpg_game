@@ -1,6 +1,7 @@
 import { Body, Controller, Get, HttpCode, Post, Req, Res, UseGuards } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
 import type { Request, Response } from 'express';
+import { apiPath } from '../config/api-prefix';
 import { AuthService } from './auth.service';
 import { ChangePasswordDto } from './dto/change-password.dto';
 import { LoginDto } from './dto/login.dto';
@@ -106,14 +107,14 @@ export class AuthController {
       path: '/',
     });
 
-    // Ograniczony path - przegladarka wysyla ten cookie tylko do /auth/*,
-    // czyli tam, gdzie faktycznie jest potrzebny (refresh, logout).
+
+
     res.cookie(REFRESH_COOKIE, refreshToken, {
       httpOnly: true,
       secure: isProduction,
       sameSite: 'lax',
       maxAge: REFRESH_COOKIE_MAX_AGE_MS,
-      path: '/auth',
+      path: apiPath('/auth'),
     });
   }
 }

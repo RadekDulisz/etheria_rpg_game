@@ -129,7 +129,7 @@ export class MissionsService {
         orderBy: [{ minLevel: 'asc' }, { family: 'asc' }],
       });
       if (gems.length) {
-        // Kwadrat losowania premiuje niższe jakości, nie odbierając szansy na rzadki kamień.
+
         const index = Math.floor(Math.pow(Math.random(), 2) * gems.length);
         rewardGemDefinition = gems[Math.min(index, gems.length - 1)];
       }

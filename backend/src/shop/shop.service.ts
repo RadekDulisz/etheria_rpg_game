@@ -11,8 +11,8 @@ import { initialSocketState } from '../blacksmith/blacksmith.balance';
 import { PrismaService } from '../prisma/prisma.service';
 import { CatalogQueryDto, CatalogSection } from './dto/catalog-query.dto';
 
-// Po cztery oferty na kazda range. Gracz widzi swoja oraz nastepna range,
-// czyli maksymalnie osiem dopasowanych pozycji zamiast wysokopoziomowych.
+
+
 const DAILY_OFFERS_PER_GRADE = 4;
 const DAILY_PAID_REFRESH_LIMIT = 3;
 const gradeOrder = Object.values(ItemGrade);
@@ -65,12 +65,12 @@ export class ShopService {
     await this.ensureTodayOffers();
   }
 
-  /**
-   * Idempotentne - jesli oferta na dzis juz istnieje, nic nie robi.
-   * Wywolywane zarowno przez CRON (o polnocy), jak i "leniwie" przy
-   * kazdym GET /shop/today - dzieki temu dziala tez lokalnie/w testach,
-   * bez czekania na realna polnoc.
-   */
+
+
+
+
+
+
   async ensureTodayOffers(): Promise<void> {
     const offerDate = todayDateOnly();
     const existingCount = await this.prisma.shopEntry.count({ where: { offerDate } });
@@ -110,8 +110,8 @@ export class ShopService {
       include: { item: true },
     });
 
-    // Widocznosc/blokada wg poziomu postaci (Item.minLevel vs Character.level) -
-    // patrz docs/erd-06-transaction-shop.md.
+
+
     return entries.map((entry) => ({
       ...entry,
       locked: entry.item.minLevel > character.level,

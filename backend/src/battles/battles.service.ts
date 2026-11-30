@@ -145,8 +145,8 @@ export class BattlesService {
       where: {
         isActive: true,
         ...(excludedOpponentIds.length > 0 ? { id: { notIn: excludedOpponentIds } } : {}),
-        // Rywale Areny mają formę imienia i przydomka oddzielonych pauzą.
-        // Dzięki temu zwykłe potwory PvE nie trafiają do pojedynków bohaterów.
+
+
         name: { contains: '—' },
         reputation: preferredAlignment === 'GOOD' ? { gt: 0 } : { lt: 0 },
         level: { gte: Math.max(1, character.level - levelRadius), lte: character.level + levelRadius },
@@ -365,8 +365,8 @@ export class BattlesService {
       return createdBattle;
     });
 
-    // Poza glowna transakcja - patrz komentarz w docs/etap-06-silnik-walki.md
-    // (znane, zaakceptowane uproszczenie).
+
+
     if (expReward > 0) {
       await this.charactersService.addExperience(character.id, expReward);
     }
@@ -470,13 +470,13 @@ export class BattlesService {
     };
   }
 
-  /**
-   * Walka PvP - asynchroniczna, rozstrzygana natychmiast (przeciwnik nie
-   * musi byc online, patrz docs/erd-05-battle.md). Zwyciezca zabiera
-   * czesc zlota przeciwnika oraz EXP zalezny od jego poziomu; remis/
-   * porazka nie daje nagrod (obrona bez nagrody - swiadome uproszczenie
-   * na ten etap).
-   */
+
+
+
+
+
+
+
   async fightPlayer(userId: string, targetCharacterId: string, rng: () => number = Math.random) {
     const attacker = await this.charactersService.getByUserId(userId);
     if (attacker.id === targetCharacterId) {
@@ -597,11 +597,11 @@ export class BattlesService {
     return battle;
   }
 
-  /**
-   * Prosty cooldown ataku w Redis - chroni przed spamowaniem endpointu
-   * atakow (dodatkowo do globalnego rate limitingu), zgodnie z sekcja 9
-   * instrukcji projektowych.
-   */
+
+
+
+
+
   private async checkAndSetCooldown(combatantId: string): Promise<void> {
     const key = `${ATTACK_COOLDOWN_PREFIX}${combatantId}`;
     const active = await this.redis.get(key);
@@ -759,7 +759,7 @@ export class BattlesService {
       try {
         return JSON.parse(stored) as ArenaBenchmark;
       } catch {
-        // Uszkodzony lub pochodzący ze starszej wersji wpis zostanie zastąpiony.
+
       }
     }
 
@@ -817,12 +817,12 @@ export class BattlesService {
     return benchmark;
   }
 
-  /**
-   * Punkt odniesienia Areny uwzględnia najlepszy możliwy zestaw ze wszystkich
-   * posiadanych egzemplarzy. Dzięki temu zdjęcie wyposażenia przed awansem nie
-   * obniża siły przyszłych rywali. Zestaw pozostaje zamrożony do następnego
-   * poziomu, więc przedmioty zdobyte później nadal dają realną przewagę.
-   */
+
+
+
+
+
+
   private selectStrongestOwnedEquipment(
     combatantId: string,
     stats: CombatantStats,

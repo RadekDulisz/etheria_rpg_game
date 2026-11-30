@@ -2,10 +2,10 @@ import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { User } from '@prisma/client';
 
-/**
- * Dostep do danych User. Wykorzystywany przez AuthModule, a docelowo
- * takze przez inne moduly (np. panel administracyjny).
- */
+
+
+
+
 @Injectable()
 export class UsersService {
   constructor(private readonly prisma: PrismaService) {}

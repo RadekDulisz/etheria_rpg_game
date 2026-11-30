@@ -48,7 +48,7 @@ describe('buildCombatSnapshot', () => {
     const snapshot = buildCombatSnapshot('combatant-1', baseStats, [], []);
 
     expect(snapshot.strength).toBe(5);
-    expect(snapshot.attackPower).toBeGreaterThan(0); // BASE_UNARMED_ATTACK
+    expect(snapshot.attackPower).toBeGreaterThan(0);
     expect(snapshot.weaponType).toBeNull();
   });
 
@@ -57,7 +57,7 @@ describe('buildCombatSnapshot', () => {
 
     const snapshot = buildCombatSnapshot('combatant-1', baseStats, items, []);
 
-    expect(snapshot.strength).toBe(8); // 5 + 3
+    expect(snapshot.strength).toBe(8);
     expect(snapshot.attackPower).toBe(10);
     expect(snapshot.weaponType).toBe('AXE');
   });
@@ -69,7 +69,7 @@ describe('buildCombatSnapshot', () => {
 
     const snapshot = buildCombatSnapshot('combatant-1', baseStats, items, []);
 
-    expect(snapshot.parryRating).toBe(17); // 2 (bazowe) + 15
+    expect(snapshot.parryRating).toBe(17);
   });
 
   it('pobiera poziom ekspertyzy odpowiadajacy typowi zalozonej broni', () => {

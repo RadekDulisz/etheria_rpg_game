@@ -24,13 +24,13 @@ export interface SessionUser {
 const REFRESH_REDIS_PREFIX = 'refresh:';
 const DEFAULT_REFRESH_TTL_SECONDS = 7 * 24 * 60 * 60;
 
-/**
- * Logika uwierzytelniania: rejestracja, logowanie, odswiezanie i
- * uniewazniania tokenow, zmiana hasla. Hasla haszowane Argon2id (OWASP
- * Password Storage Cheat Sheet). Refresh tokeny dodatkowo rejestrowane
- * w Redis (jti -> userId), co pozwala je uniewazniac (logout, rotacja)
- * bez czekania na naturalne wygasniecie czystego JWT.
- */
+
+
+
+
+
+
+
 @Injectable()
 export class AuthService {
   constructor(
@@ -74,7 +74,7 @@ export class AuthService {
       throw new UnauthorizedException('Sesja wygasła lub została unieważniona');
     }
 
-    // Rotacja: stary token uniewazniamy natychmiast, zanim wydamy nowy.
+
     await this.redis.del(`${REFRESH_REDIS_PREFIX}${payload.jti}`);
 
     const user = await this.usersService.findById(payload.sub);
@@ -90,8 +90,8 @@ export class AuthService {
       const payload = this.verifyRefreshToken(refreshToken);
       await this.redis.del(`${REFRESH_REDIS_PREFIX}${payload.jti}`);
     } catch {
-      // Token juz nieprawidlowy/wygasly - wylogowanie i tak konczy sie
-      // sukcesem z perspektywy uzytkownika (nic wiecej nie da sie uniewaznic).
+
+
     }
   }
 

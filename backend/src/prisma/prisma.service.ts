@@ -3,10 +3,10 @@ import { PrismaClient } from '@prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { Pool } from 'pg';
 
-/**
- * Cienka warstwa nad PrismaClient zarzadzajaca cyklem zycia polaczenia
- * z baza danych zgodnie z cyklem zycia modulow NestJS.
- */
+
+
+
+
 @Injectable()
 export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
   private readonly pool: Pool;

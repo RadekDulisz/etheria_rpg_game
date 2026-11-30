@@ -25,12 +25,12 @@ export interface BattleInitialHealth {
   defender?: number;
 }
 
-/**
- * Rozgrywa cala walke runda po rundzie (naprzemiennie: atakujacy,
- * broniacy sie) az do polozenia jednej ze stron albo do MAX_BATTLE_ROUNDS
- * (wtedy remis - zabezpieczenie przed nieskonczona petla). Bez dostepu do
- * bazy danych - w pelni testowalne z wstrzykiwanym RNG.
- */
+
+
+
+
+
+
 export function simulateBattle(
   attacker: CombatSnapshot,
   attackerLevel: number,
@@ -75,10 +75,10 @@ export function simulateBattle(
     }
   }
 
-  // Po uplywie limitu rund o wyniku decyduje pozostaly procent zdrowia.
-  // Remis zachowujemy tylko wtedy, gdy obie strony zakonczyly starcie w
-  // identycznym stanie (np. obie przez cala walke pudlowaly). Wczesniej
-  // nawet wyrazna przewaga po 20 rundach byla zawsze zapisywana jako remis.
+
+
+
+
   if (result === 'DRAW') {
     const attackerHealthRatio = attackerHp / attackerMaxHp;
     const defenderHealthRatio = defenderHp / defenderMaxHp;

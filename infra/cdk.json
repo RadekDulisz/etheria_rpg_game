@@ -1,0 +1,10 @@
+{
+  "app": "npx tsx bin/rpg-infra.ts",
+  "context": {
+    "stage": "demo",
+    "cloudFrontOriginPrefixListId": "pl-fab65393",
+    "aws-cdk:enableDiffNoFail": "true",
+    "@aws-cdk/aws-ec2:restrictDefaultSecurityGroup": true,
+    "@aws-cdk/core:defaultCrossStackReferences": "strong"
+  }
+}

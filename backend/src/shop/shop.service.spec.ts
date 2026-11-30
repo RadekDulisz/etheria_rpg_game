@@ -231,7 +231,7 @@ describe('ShopService', () => {
 
       expect(prisma.character.update).toHaveBeenCalledWith({
         where: { id: 'char-1' },
-        data: { gold: 800n }, // 1000 - 100*2
+        data: { gold: 800n },
       });
       expect(prisma.ownedItem.create).toHaveBeenCalledTimes(2);
       expect(prisma.ownedItem.create).toHaveBeenCalledWith({

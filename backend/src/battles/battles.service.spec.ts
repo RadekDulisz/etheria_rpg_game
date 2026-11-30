@@ -5,8 +5,8 @@ import { PrismaService } from '../prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
 import { BattlesService } from './battles.service';
 
-// rng ktory zawsze trafia, nigdy nie paruje ani nie krytykuje - deterministyczny
-// wynik walki zalezny wylacznie od statow/attackPower podanych w tescie.
+
+
 const ALWAYS_HIT_NO_CRIT_RNG = () => 0.3;
 const ALWAYS_MISS_RNG = () => 0.999;
 
@@ -394,7 +394,7 @@ describe('BattlesService', () => {
 
       await service.fightPlayer('user-1', weakCharacter.id, ALWAYS_HIT_NO_CRIT_RNG);
 
-      // 5% ze 100 = 5
+
       expect(prisma.character.update).toHaveBeenCalledWith({
         where: { id: strongAttacker.id },
         data: { gold: 105n },

@@ -176,15 +176,10 @@ function calculateAttackRangeDelta(
   const equippedDamageMin = equipment.reduce((total, entry) => total + entry.item.damageMin, 0);
   const equippedDamageMax = equipment.reduce((total, entry) => total + entry.item.damageMax, 0);
   const currentRawMin = equippedDamageMin || BASE_UNARMED_ATTACK;
-  const currentRawMax = equippedDamageMax || BASE_UNARMED_ATTACK;
   const nextDamageMin = equippedDamageMin - (current?.damageMin ?? 0) + next.damageMin;
   const nextDamageMax = equippedDamageMax - (current?.damageMax ?? 0) + next.damageMax;
   const nextRawMin = nextDamageMin || BASE_UNARMED_ATTACK;
   const nextRawMax = nextDamageMax || BASE_UNARMED_ATTACK;
-
-  // Biegłość nie jest osobną cechą przedmiotu. Wyciągamy jej aktualny wkład
-  // z zakresu zwróconego przez backend, dzięki czemu porównanie uwzględnia
-  // pełny obecny build, a nie tylko surowe liczby na dwóch przedmiotach.
   const inferredExpertise = Math.max(
     0,
     stats.attackMin -

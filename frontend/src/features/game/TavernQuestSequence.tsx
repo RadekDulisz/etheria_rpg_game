@@ -362,8 +362,8 @@ function TavernDie3D({ rolling, value }: { rolling: boolean; value?: number }) {
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     let frame = 0;
     const startedAt = performance.now();
-    // Celowo nieco dłużej niż faza oczekiwania komponentu: kostka nie może
-    // zatrzymać się na technicznej ścianie tuż przed ujawnieniem wyniku.
+
+
     const duration = 2_850;
 
     function rotate(point: DiePoint3D, pitch: number, yaw: number): DiePoint3D {

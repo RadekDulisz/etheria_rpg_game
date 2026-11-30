@@ -91,11 +91,11 @@ export function calculateDamage(
   );
 }
 
-/**
- * Rozstrzyga pojedynczy cios: trafienie -> parowanie -> krytyk -> obrazenia.
- * `rng` zwraca liczbe z [0,1) - domyslnie Math.random, ale jest
- * wstrzykiwane, zeby dalo sie deterministycznie testowac (mockowany RNG).
- */
+
+
+
+
+
 export function resolveAttack(
   attacker: CombatSnapshot,
   defender: CombatSnapshot,

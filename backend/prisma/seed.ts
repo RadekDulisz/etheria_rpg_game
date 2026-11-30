@@ -43,14 +43,14 @@ const gemTierMinLevels: Record<GemTier, number> = {
   ANCIENT: 80,
 };
 
-/**
- * Autorski katalog inspirowany klasycznym podziałem ekwipunku MMORPG:
- * osobne rodziny broni, części pancerza i biżuteria. Nazwy, opisy,
- * poziomy, ceny oraz statystyki są oryginalne i dopasowane do naszego
- * uproszczonego silnika walki.
- */
+
+
+
+
+
+
 const handcraftedItems: Prisma.ItemCreateInput[] = [
-  // Bronie — po dwie linie rozwoju dla najważniejszych archetypów.
+
   {
     name: 'Miecz Pogranicznika',
     description: 'Proste ostrze noszone przez strażników kupieckich traktów.',
@@ -170,7 +170,7 @@ const handcraftedItems: Prisma.ItemCreateInput[] = [
     attackPower: 12,
   },
 
-  // Tarcze i pancerze — każde miejsce wyposażenia ma co najmniej jeden przedmiot.
+
   {
     name: 'Tarcza Dębowego Bastionu',
     description: 'Dębowe deski wzmocnione żelazną obręczą.',
@@ -310,7 +310,7 @@ const handcraftedItems: Prisma.ItemCreateInput[] = [
     enduranceBonus: 1,
   },
 
-  // Biżuteria i przedmioty specjalne.
+
   {
     name: 'Naszyjnik Bursztynowego Słońca',
     description: 'Ciepły kamień oprawiony w proste srebro.',
@@ -404,8 +404,8 @@ const handcraftedItems: Prisma.ItemCreateInput[] = [
   },
 ];
 
-// Dokładnie jeden autorski relikt na każdą rangę. Relikty mają osobne
-// komórki atlasu ikon i stanowią wizualny oraz ekonomiczny szczyt rangi.
+
+
 const relicItems: Prisma.ItemCreateInput[] = [
   { name: 'Ostrze Pierwszej Przysięgi', description: 'Proste ostrze bohatera, który jako pierwszy powrócił zza Mglistej Bramy.', category: ItemCategory.WEAPON, slotGroup: SlotGroup.WEAPON, weaponType: WeaponType.SWORD, price: 120, minLevel: 15, attackPower: 17, iconUrl: 'relic:novice' },
   { name: 'Topór Krwawego Dębu', description: 'Relikt wykuty z żelaza hartowanego w żywicy pradawnego drzewa.', category: ItemCategory.WEAPON, slotGroup: SlotGroup.WEAPON, weaponType: WeaponType.AXE, price: 420, minLevel: 20, attackPower: 24, iconUrl: 'relic:d' },
@@ -417,8 +417,8 @@ const relicItems: Prisma.ItemCreateInput[] = [
   { name: 'Miecz Ostatniego Smoka', description: 'Pradawna klinga o łuskowym grzbiecie, pamiętająca ogień pierwszych kuźni.', category: ItemCategory.WEAPON, slotGroup: SlotGroup.WEAPON, weaponType: WeaponType.SWORD, price: 18000, minLevel: 84, attackPower: 112, iconUrl: 'relic:ancient' },
 ];
 
-// Pamiątki fabularne z Karczmy pod Złamanym Gryfem. Cena 0 oznacza,
-// że nie trafiają do handlu i nie mogą zostać sprzedane jak zwykły łup.
+
+
 const tavernStoryRelicItems: Prisma.ItemCreateInput[] = [
   { name: 'Odłamek Ostatniej Warty', description: 'Nosi rysę po krysztale Caeda. Rozgrzewa się, gdy ktoś odmawia bezimiennym prawa do schronienia.', category: ItemCategory.SPECIAL, rarity: ItemRarity.RARE, grade: ItemGrade.NO_GRADE, slotGroup: SlotGroup.BROOCH, price: 0, minLevel: 1, enduranceBonus: 1, iconUrl: 'story-relic:ash-road-lantern' },
   { name: 'Kamień Milczącego Młyna', description: 'Fragment żarna, które obracało się bez wiatru, wody i ludzkiej dłoni.', category: ItemCategory.SPECIAL, rarity: ItemRarity.RARE, grade: ItemGrade.NO_GRADE, slotGroup: SlotGroup.BELT, price: 0, minLevel: 1, maxHpBonus: 8, iconUrl: 'story-relic:mill-below-walls' },
@@ -586,11 +586,11 @@ function itemEffectDescription(source: Prisma.ItemCreateInput, rarity: ItemRarit
   }
 }
 
-/**
- * Jedno miejsce balansowania całego katalogu. Zwykła broń zapewnia tylko
- * obrażenia, zwykły pancerz tylko obronę, a akcesoria i dodatki
- * zawsze pełnią funkcję użytkową i nie udają kolejnej warstwy pancerza.
- */
+
+
+
+
+
 function balanceItem(source: Prisma.ItemCreateInput, forcedRarity?: ItemRarity): Prisma.ItemCreateInput {
   const rarity = forcedRarity ?? stableRarity(source.name);
   const minLevel = Number(source.minLevel ?? 1);
@@ -769,8 +769,8 @@ async function main(): Promise<void> {
     throw new Error(`Powtórzone nazwy przedmiotów w danych początkowych: ${[...new Set(duplicateNames)].join(', ')}`);
   }
 
-  // Przedmioty zużywalne są poza aktualnym zakresem gry. Czyścimy również
-  // ich stare wpisy w ofertach i plecakach, aby nie pozostawały w UI.
+
+
   const consumables = await prisma.item.findMany({
     where: { category: ItemCategory.CONSUMABLE },
     select: { id: true },
@@ -782,8 +782,8 @@ async function main(): Promise<void> {
     await prisma.item.deleteMany({ where: { id: { in: consumableIds } } });
   }
 
-  // Jednorazowe, bezstratne przemianowanie dawnej linii koszul zachowuje
-  // istniejace wpisy w plecakach i wyposażeniu graczy.
+
+
   const renamedItems = [
     ['Topor Zelaznego Wilka', 'Topór Żelaznego Wilka'],
     ['Topor Burzowego Klanu', 'Topór Burzowego Klanu'],
@@ -837,13 +837,11 @@ async function main(): Promise<void> {
   }
 
   await seedBots();
-  // eslint-disable-next-line no-console
   console.log(`Dodano ${items.length} autorskich przedmiotów i przykładowych przeciwników PvE.`);
 }
 
 main()
   .catch((error) => {
-    // eslint-disable-next-line no-console
     console.error(error);
     process.exitCode = 1;
   })

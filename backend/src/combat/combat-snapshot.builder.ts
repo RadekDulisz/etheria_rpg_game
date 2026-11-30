@@ -13,13 +13,13 @@ export type CombatEquipmentEntry = {
   ownedItem?: OwnedItemWithDetails;
 };
 
-/**
- * Przeksztalca surowe dane z bazy (staty bazowe + zalozony ekwipunek +
- * ekspertyza broni) w "zamrozona" migawke bojowa, na ktorej dziala silnik
- * walki. To tutaj "spinaja sie" bonusy z Item (strengthBonus, attackPower,
- * parryBonus...), zaprojektowane w ERD obszar 2/N i 3/N, z faktyczna
- * matematyka walki.
- */
+
+
+
+
+
+
+
 export function buildCombatSnapshot(
   combatantId: string,
   stats: CombatantStats,
@@ -61,8 +61,8 @@ export function buildCombatSnapshot(
     }
   }
 
-  // Brak zalozonej broni - postac walczy "goloraka" z minimalnym atakiem
-  // bazowym, zamiast zerowym (co uczynilo by walke bez sensu).
+
+
   if (attackPower === 0) {
     attackPower = BASE_UNARMED_ATTACK;
     damageMin = BASE_UNARMED_ATTACK;

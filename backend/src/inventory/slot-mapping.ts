@@ -1,11 +1,11 @@
 import { EquipmentSlot, SlotGroup } from '@prisma/client';
 
-/**
- * Ktore konkretne, fizyczne sloty (EquipmentSlot) akceptuja dany ogolny
- * typ przedmiotu (SlotGroup). Wiekszosc typow mapuje sie 1:1, poza
- * kolczykami i pierscionkami, ktore maja dwie fizyczne instancje - gracz
- * wybiera, do ktorej z nich trafia przedmiot (patrz docs/erd-02...md).
- */
+
+
+
+
+
+
 export const SLOT_GROUP_TO_SLOTS: Record<SlotGroup, EquipmentSlot[]> = {
   WEAPON: [EquipmentSlot.WEAPON],
   SHIELD_SIGIL: [EquipmentSlot.SHIELD_SIGIL],

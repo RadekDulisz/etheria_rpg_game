@@ -75,8 +75,8 @@ function AnimatedRewardNumber({ value, delay, duration = 720 }: { value: number;
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setDisplayedValue(value);
-      return;
+      const reducedMotionTimer = window.setTimeout(() => setDisplayedValue(value), 0);
+      return () => window.clearTimeout(reducedMotionTimer);
     }
     let animationFrame = 0;
     let startedAt = 0;

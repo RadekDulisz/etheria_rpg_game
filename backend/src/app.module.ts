@@ -25,8 +25,8 @@ import { TavernModule } from './tavern/tavern.module';
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     ScheduleModule.forRoot(),
-    // Globalny limit jako siatka bezpieczenstwa; ostrzejsze limity per
-    // endpoint (login/register) ustawione lokalnie dekoratorem @Throttle.
+
+
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }]),
     PrismaModule,
     RedisModule,

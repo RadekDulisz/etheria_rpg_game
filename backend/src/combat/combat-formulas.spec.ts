@@ -28,9 +28,9 @@ function snapshot(overrides: Partial<CombatSnapshot> = {}): CombatSnapshot {
 
 describe('calculateMaxHp', () => {
   it('rosnie z wytrzymaloscia i poziomem', () => {
-    expect(calculateMaxHp(0, 1)).toBe(57); // 50 + 0 + 7
-    expect(calculateMaxHp(10, 1)).toBe(97); // 50 + 40 + 7
-    expect(calculateMaxHp(10, 5)).toBe(125); // 50 + 40 + 35
+    expect(calculateMaxHp(0, 1)).toBe(57);
+    expect(calculateMaxHp(10, 1)).toBe(97);
+    expect(calculateMaxHp(10, 5)).toBe(125);
   });
 });
 
@@ -195,7 +195,7 @@ describe('efektywne statystyki bojowe', () => {
 
 describe('resolveAttack', () => {
   it('kolejnosc rng: trafienie -> parowanie -> krytyk (miss przy pierwszym rzucie)', () => {
-    const rng = jest.fn().mockReturnValueOnce(0.99); // > hitChance (0.5) -> miss
+    const rng = jest.fn().mockReturnValueOnce(0.99);
     const outcome = resolveAttack(snapshot(), snapshot(), rng);
 
     expect(outcome).toEqual({ hit: false, parried: false, critical: false, damage: 0 });
@@ -205,8 +205,8 @@ describe('resolveAttack', () => {
   it('trafienie + parowanie konczy sie zerowymi obrazeniami', () => {
     const rng = jest
       .fn()
-      .mockReturnValueOnce(0.01) // < hitChance -> trafienie
-      .mockReturnValueOnce(0.0); // < parryChance -> sparowane
+      .mockReturnValueOnce(0.01)
+      .mockReturnValueOnce(0.0);
     const outcome = resolveAttack(snapshot(), snapshot({ parryRating: 50 }), rng);
 
     expect(outcome.hit).toBe(true);
@@ -217,10 +217,10 @@ describe('resolveAttack', () => {
   it('trafienie + brak parowania + krytyk liczy podwyzszone obrazenia', () => {
     const rng = jest
       .fn()
-      .mockReturnValueOnce(0.01) // trafienie
-      .mockReturnValueOnce(0.99) // nie sparowane
-      .mockReturnValueOnce(0.0) // krytyk
-      .mockReturnValueOnce(0.5); // rzut obrazen broni
+      .mockReturnValueOnce(0.01)
+      .mockReturnValueOnce(0.99)
+      .mockReturnValueOnce(0.0)
+      .mockReturnValueOnce(0.5);
     const outcome = resolveAttack(snapshot(), snapshot(), rng);
 
     expect(outcome.hit).toBe(true);

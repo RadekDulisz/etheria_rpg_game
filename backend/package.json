@@ -1,7 +1,7 @@
 {
   "name": "rpg-backend",
   "version": "0.1.0",
-  "description": "Backend gry RPG - praca inzynierska",
+  "description": "Backend przeglądarkowej gry RPG Kroniki Etherii",
   "scripts": {
     "build": "nest build",
     "start": "nest start",

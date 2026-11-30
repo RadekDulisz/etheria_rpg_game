@@ -27,7 +27,7 @@ describe('leveling', () => {
     });
 
     it('obsluguje wielokrotny awans w jednym wywolaniu', () => {
-      // lvl1->2 kosztuje 100, lvl2->3 kosztuje 200 - lacznie 300 na dwa awanse
+
       const result = applyExperienceGain(1, 0n, 300n);
 
       expect(result.level).toBe(3);
@@ -45,7 +45,7 @@ describe('leveling', () => {
     it('uwzglednia juz posiadane exp przy starcie', () => {
       const result = applyExperienceGain(2, 150n, 60n);
 
-      // prog na lvl2->3 to 200; 150+60=210 -> awans, nadwyzka 10
+
       expect(result.level).toBe(3);
       expect(result.experience).toBe(10n);
     });

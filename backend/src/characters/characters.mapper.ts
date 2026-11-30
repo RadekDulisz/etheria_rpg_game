@@ -95,10 +95,10 @@ export interface CharacterResponse {
   } | null;
 }
 
-/**
- * BigInt (experience, gold) nie da sie zserializowac natywnym
- * JSON.stringify - konwertujemy jawnie na string przed zwroceniem z API.
- */
+
+
+
+
 export function toCharacterResponse(character: CharacterWithStats): CharacterResponse {
   const stats = character.combatant.stats;
   const snapshot = stats

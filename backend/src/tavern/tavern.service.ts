@@ -902,7 +902,7 @@ export class TavernService {
         offers: [...board.offers]
           .sort((a, b) => DIFFICULTY_ORDER[a.difficulty] - DIFFICULTY_ORDER[b.difficulty])
           .map((offer) => {
-            // Treść szablonu jest kanoniczna również dla już wygenerowanych tablic.
+
             const template = TAVERN_QUEST_TEMPLATES.find((entry) => entry.key === offer.templateKey);
             return {
               ...offer,

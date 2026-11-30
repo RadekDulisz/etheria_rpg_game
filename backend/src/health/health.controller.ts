@@ -3,11 +3,11 @@ import { PrismaService } from '../prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
 import { HealthResponseDto, ServiceStatus } from './dto/health-response.dto';
 
-/**
- * Endpoint stanu aplikacji. Sprawdza dostepnosc backendu oraz jego
- * bezposrednich zaleznosci (PostgreSQL, Redis). Nie wymaga autoryzacji,
- * poniewaz jest wywolywany przez infrastrukture (healthcheck, load balancer).
- */
+
+
+
+
+
 @Controller('health')
 export class HealthController {
   constructor(

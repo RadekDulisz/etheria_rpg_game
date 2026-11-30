@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 const autocannon = require('autocannon');
 
 function runLoadTest(url, connections, durationSeconds, overallRate) {
@@ -50,7 +49,7 @@ function resolveP95(latency) {
 
 async function main() {
   const baseUrl = process.env.LOADTEST_BASE_URL || 'http://localhost:3000';
-  const endpoint = process.env.LOADTEST_ENDPOINT || '/health';
+  const endpoint = process.env.LOADTEST_ENDPOINT || '/api/health';
   const connections = Number(process.env.LOADTEST_CONNECTIONS || 30);
   const durationSeconds = Number(process.env.LOADTEST_DURATION_SECONDS || 20);
   const overallRate = Number(process.env.LOADTEST_OVERALL_RATE || 1);

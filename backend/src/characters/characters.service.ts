@@ -84,10 +84,10 @@ export class CharactersService {
     return character;
   }
 
-  /**
-   * Publiczne, ograniczone dane (bez statystyk/zlota) - do wyszukiwania
-   * przeciwnika przed walka PvP (etap 7).
-   */
+
+
+
+
   searchByName(query: string, limit = 10) {
     return this.prisma.character.findMany({
       where: { name: { contains: query, mode: 'insensitive' } },
@@ -131,11 +131,11 @@ export class CharactersService {
     return this.getById(character.id);
   }
 
-  /**
-   * Dolicza punkty doswiadczenia i obsluguje (rowniez wielokrotny) awans
-   * poziomu. Docelowo wywolywane wewnetrznie przez silnik walki (etap 6);
-   * na razie dostepne przez endpoint admina do testow/balansu.
-   */
+
+
+
+
+
   async addExperience(characterId: string, amount: number): Promise<CharacterWithStats> {
     const character = await this.getById(characterId);
     if (!character.combatant.stats) {

@@ -27,9 +27,9 @@ describe('CharactersService', () => {
       combatantStats: { create: jest.fn(), update: jest.fn(), updateMany: jest.fn().mockResolvedValue({ count: 1 }) },
       $transaction: jest.fn(),
     };
-    // Domyslnie $transaction po prostu wykonuje przekazana funkcje,
-    // podajac jako "tx" ten sam mockowany prisma - wystarczajace dla
-    // testow jednostkowych bez zywej bazy danych.
+
+
+
     prisma.$transaction.mockImplementation((fn: (tx: typeof prisma) => unknown) => fn(prisma));
 
     const module: TestingModule = await Test.createTestingModule({
@@ -67,8 +67,8 @@ describe('CharactersService', () => {
   describe('createCharacter', () => {
     it('tworzy Combatant + Character + CombatantStats, gdy uzytkownik nie ma jeszcze postaci', async () => {
       prisma.character.findUnique
-        .mockResolvedValueOnce(null) // sprawdzenie istniejacej postaci
-        .mockResolvedValueOnce(fullCharacter); // odczyt po utworzeniu (getById)
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce(fullCharacter);
       prisma.combatant.create.mockResolvedValueOnce({ id: 'combatant-1', type: 'PLAYER' });
       prisma.character.create.mockResolvedValueOnce({ id: 'char-1' });
 
@@ -175,8 +175,8 @@ describe('CharactersService', () => {
   describe('addExperience', () => {
     it('awansuje poziom i dolicza punkty statystyk, gdy exp przekracza prog', async () => {
       prisma.character.findUnique
-        .mockResolvedValueOnce(fullCharacter) // getById na wejsciu
-        .mockResolvedValueOnce({ ...fullCharacter, level: 2, experience: 0n }); // getById po zapisie
+        .mockResolvedValueOnce(fullCharacter)
+        .mockResolvedValueOnce({ ...fullCharacter, level: 2, experience: 0n });
 
       await service.addExperience('char-1', 100);
 

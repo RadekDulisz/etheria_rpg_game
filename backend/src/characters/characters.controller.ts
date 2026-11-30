@@ -31,8 +31,8 @@ export class CharactersController {
     return toCharacterResponse(character);
   }
 
-  // Do wyszukania przeciwnika przed walka PvP (etap 7) - celowo zwraca
-  // tylko id/name/level, bez statow ani zlota.
+
+
   @Get('search')
   search(@Query() dto: SearchCharactersDto) {
     return this.charactersService.searchByName(dto.name);
@@ -47,8 +47,8 @@ export class CharactersController {
     return toCharacterResponse(character);
   }
 
-  // Docelowo wywolywane przez silnik walki (etap 6). Na razie tylko admin,
-  // do testow rozwojowych i balansowania gry.
+
+
   @UseGuards(RolesGuard)
   @Roles('ADMIN')
   @Post(':id/experience')

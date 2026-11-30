@@ -4,10 +4,10 @@ import type { Request } from 'express';
 import { ROLES_KEY } from '../decorators/roles.decorator';
 import { JwtPayload } from '../interfaces/jwt-payload.interface';
 
-/**
- * Zaklada, ze JwtAuthGuard juz uzupelnil request.user (kolejnosc guardow
- * ma znaczenie: [JwtAuthGuard, RolesGuard]).
- */
+
+
+
+
 @Injectable()
 export class RolesGuard implements CanActivate {
   constructor(private readonly reflector: Reflector) {}

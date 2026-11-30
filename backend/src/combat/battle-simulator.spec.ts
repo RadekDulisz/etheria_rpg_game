@@ -24,8 +24,8 @@ describe('simulateBattle', () => {
     expect(result.rounds[0].targetHpAfter).toBeLessThanOrEqual(9);
   });
   it('znacznie silniejszy atakujacy wygrywa (deterministyczny RNG - zawsze trafienie, brak parowania/krytyka)', () => {
-    // rng zawsze zwraca 0.4: < kazda hitChance (>=0.5 przy rownej zrecznosci
-    // lub wiecej), ale >= typowych progow parry/crit - czyste trafienia.
+
+
     const rng = () => 0.4;
 
     const attacker = snapshot('attacker', { attackPower: 50, strength: 20 });
@@ -39,7 +39,7 @@ describe('simulateBattle', () => {
   });
 
   it('konczy sie remisem po MAX_BATTLE_ROUNDS, gdy nikt nigdy nie trafia', () => {
-    const rng = () => 0.999; // zawsze > kazda hitChance -> same pudla
+    const rng = () => 0.999;
 
     const result = simulateBattle(snapshot('a'), 5, snapshot('b'), 5, rng);
 

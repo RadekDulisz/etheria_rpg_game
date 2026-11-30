@@ -9,7 +9,7 @@
   font-synthesis: none;
 }
 
-/* Jubiler: chłodna, precyzyjna pracownia osadzona w tym samym świecie co kuźnia. */
+
 .jeweler-view {
   --jewel-gold: #c49a52;
   --jewel-blue: #6d9baa;
@@ -499,7 +499,7 @@
   .jeweler-recipe-visual { margin-top: 3rem; }
 }
 
-/* Magazyn Miry i sakwa wieloetapowego zlecenia */
+
 .tavern-provisions-shop { margin-top: 1rem; border: 1px solid rgba(116,82,42,.46); background: linear-gradient(110deg,rgba(26,17,11,.72),rgba(3,8,11,.96)); }
 .tavern-provisions-shop > header { display: flex; align-items: end; justify-content: space-between; gap: 2rem; border-bottom: 1px solid rgba(116,82,42,.34); padding: 1.35rem 1.5rem; }
 .tavern-provisions-shop > header span { color: #c28a3d; font: 650 .67rem/1.4 'Segoe UI',sans-serif; letter-spacing: .22em; text-transform: uppercase; }
@@ -598,7 +598,7 @@
   .tavern-travel-bag > div { grid-template-columns: 1fr; }
 }
 
-/* Karczma — trwałe starcia z bestiariuszem */
+
 .tavern-stage-combat {
   width: min(76rem, calc(100% - 3rem));
   max-width: none;
@@ -753,7 +753,7 @@
   .tavern-enemy-dossier > div { border-right: 0; border-bottom: 1px solid rgba(119, 91, 54, .28); }
 }
 
-/* Karczma — zagadki i próby logiczne */
+
 .tavern-stage-puzzle {
   width: min(70rem, calc(100% - 3rem));
   max-width: none;
@@ -889,7 +889,7 @@
 .tavern-puzzle-table > footer button.secondary { border-color: #3d4244; background: #070b0e; color: #85817a; }
 .tavern-puzzle-table > footer button:disabled { opacity: .38; }
 
-/* Ołtarz Vael — mechaniczna minigra trzech pierścieni. */
+
 .water-rite { margin-top:1.15rem; border:1px solid rgba(90,113,117,.42); background:radial-gradient(circle at 50% 38%,rgba(69,122,132,.16),transparent 42%),linear-gradient(180deg,rgba(10,20,23,.88),rgba(3,8,10,.96)); padding:clamp(1rem,2.4vw,1.7rem); box-shadow:inset 0 0 2.5rem rgba(30,73,79,.12); }
 .water-rite-altar { position:relative; width:clamp(13.5rem,27vw,18rem); aspect-ratio:1; margin:0 auto 1.25rem; border-radius:50%; background:radial-gradient(circle,#0b1619 0 23%,#17272a 24% 27%,#071013 28% 100%); box-shadow:0 0 0 1px #284247,0 0 0 4px #080d0f,0 0 0 5px #786641,inset 0 0 2rem #000,0 1rem 2rem rgba(0,0,0,.5); }
 .water-rite-ring { position:absolute; border:1px solid rgba(155,180,179,.42); border-radius:50%; background:repeating-conic-gradient(from 0deg,rgba(141,164,161,.22) 0 1deg,transparent 1deg 44deg,rgba(92,115,115,.35) 44deg 45deg); rotate:var(--rite-angle); transition:rotate .28s cubic-bezier(.2,.8,.2,1),filter .25s ease; }
@@ -918,7 +918,7 @@
 .water-rite-submit:hover:not(:disabled) { filter:brightness(1.18); transform:translateY(-1px); cursor:pointer; }
 @media (max-width:760px) { .water-rite-controls { grid-template-columns:1fr; } }
 
-/* Portrety przeciwników Karczmy — kuta, gotycka oprawa bez wpływu na layout walki. */
+
 .tavern-portrait-frame { --enemy-frame-metal:#9ba0a0; --enemy-frame-light:#e1e2dc; --enemy-frame-shadow:#24292b; --enemy-frame-aura:151,164,170; }
 .tavern-portrait-theme-blue { --enemy-frame-metal:#6f95ad; --enemy-frame-light:#c9efff; --enemy-frame-shadow:#102735; --enemy-frame-aura:43,157,255; }
 .tavern-portrait-theme-red { --enemy-frame-metal:#a06755; --enemy-frame-light:#f3c4a4; --enemy-frame-shadow:#351612; --enemy-frame-aura:238,55,39; }
@@ -953,7 +953,7 @@
 @keyframes tavern-enemy-flame { 0%,100% { scale:.72 1; translate:0 .5rem; opacity:.28; } 50% { scale:1.15 1.35; translate:.2rem -1rem; opacity:.82; } }
 @media (prefers-reduced-motion:reduce) { .tavern-portrait-elemental-aura::before,.tavern-portrait-elemental-aura::after,.tavern-portrait-elemental-aura i { animation:none; } }
 
-/* Obrazowe, metaliczne ramy portretów przeciwników Karczmy. */
+
 .tavern-portrait-frame .arena-fighter-figure {
   overflow: visible;
   clip-path: none;
@@ -992,7 +992,7 @@
 }
 @media (prefers-reduced-motion:reduce) { .tavern-portrait-rank-raid-boss .tavern-portrait-image-frame { animation: none; } }
 
-/* Autorska minigra starego młyna. */
+
 .mill-mechanism {
   --mill-accent: #c28a35;
   position: relative;
@@ -1272,7 +1272,7 @@ body {
   background-attachment: fixed;
 }
 
-/* Karczma pod Złamanym Gryfem */
+
 .tavern-view { --tavern-amber: #c28a3d; --tavern-parchment: #ead8b3; --tavern-iron: #657078; }
 .tavern-hero {
   position: relative;
@@ -1473,7 +1473,7 @@ input:focus-visible {
 
 @keyframes confirm-dialog-in { from { opacity: 0; translate: 0 0.5rem; scale: 0.98; } }
 
-/* Arena */
+
 .arena-gate { position: relative; min-height: 17rem; overflow: hidden; border: 1px solid rgba(181, 128, 49, 0.38); background: #070a0d; }
 .arena-gate > img { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; object-position: center 63%; filter: saturate(0.72) contrast(1.08); }
 .arena-gate-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(3, 7, 10, 0.96), rgba(3, 7, 10, 0.64) 55%, rgba(3, 7, 10, 0.18)), linear-gradient(0deg, rgba(3, 7, 10, 0.85), transparent 70%); }
@@ -1554,7 +1554,7 @@ input:focus-visible {
   .arena-opponent-search p { font-size: .62rem; }
 }
 
-/* Wspólny standard prezentacji nagród */
+
 .reward-cascade {
   position: relative;
   display: grid;
@@ -1867,7 +1867,7 @@ input:focus-visible {
   .arena-stakes { align-items: stretch; flex-direction: column; }.arena-stakes .game-button { width: 100%; }.arena-combatant-card { grid-template-columns: 6.5rem 1fr; }.arena-combatant-copy dl { grid-template-columns: repeat(3, 1fr); }.arena-sequence-header > span { display: none; }.arena-fighter-figure { top: 0.5rem; bottom: 6.5rem; }.arena-fighter-identity h2 { white-space: normal; }.arena-fighter-health small { font-size: 0.55rem; }.arena-intro-vs span,.arena-intro-vs small { display: none; }.arena-combat-log { bottom: 4.8rem; width: calc(100% - 1rem); }.arena-combat-log-entry strong { font-size: 0.7rem; }.arena-sequence-controls { justify-content: center; }.arena-result-rewards { grid-template-columns: 1fr; }.arena-result-rewards article { min-height: 3.7rem; }.arena-result-screen > h1 { font-size: clamp(2.8rem, 15vw, 5rem); letter-spacing: 0.05em; }
 }
 
-/* Arena — czytelny HUD, reakcje na ciosy i kaskada nagród */
+
 .arena-fighter { padding-bottom: 1.2rem; }
 .arena-fighter-figure {
   top: clamp(1.5rem, 6vh, 4.5rem);
@@ -2087,7 +2087,7 @@ input:focus-visible {
 }
 .arena-critical-target .arena-fighter-figure img { animation: arena-critical-flash 620ms ease-out both; }
 
-/* Arena — widowiskowe domknięcie śmiertelnego ciosu */
+
 .arena-finisher-active::before {
   position: absolute;
   z-index: 20;
@@ -2350,7 +2350,7 @@ input:focus-visible {
   100% { opacity: 0; translate: calc(-50% + var(--shard-x)) calc(-50% + var(--shard-y)); rotate: var(--shard-rotate); scale: .78; }
 }
 
-/* Arena — runiczny wyrok i egzekucyjne cięcie */
+
 .arena-execution-finisher {
   position: absolute;
   z-index: 9;
@@ -2637,7 +2637,7 @@ input:focus-visible {
   .arena-rune-orbit-inner i { display: none; }
 }
 
-/* Pieczęć finishera — organiczny glif zamiast powtarzalnych rombów */
+
 .arena-rune-seal {
   height: min(86%, 20rem);
   width: min(86%, 20rem);
@@ -2821,7 +2821,7 @@ input:focus-visible {
   .arena-seal-wraiths i:nth-child(7) { display: none; }
 }
 
-/* Finisher inspirowany Seven Signs — Dawn, Dusk i moc siedmiu pieczęci */
+
 .arena-seven-signs-seal {
   position: absolute;
   z-index: 9;
@@ -3066,7 +3066,7 @@ input:focus-visible {
   .arena-seven-orbs i:nth-child(7) { --sign-x: -5rem; --sign-y: 3.2rem; }
 }
 
-/* Klasyczny finisher bronią — stal, impet i fizyczne odłamki */
+
 .arena-finisher-active::before,
 .arena-finisher-target-player::before,
 .arena-finisher-target-opponent::before {
@@ -3356,7 +3356,7 @@ input:focus-visible {
   .arena-result-rewards strong { font-size: 1.25rem; }
 }
 
-/* Bractwa */
+
 .guild-registry-hero,.guild-hall-banner { position: relative; min-height: 19rem; overflow: hidden; border: 1px solid rgba(172, 119, 46, 0.4); background: #060a0d; }
 .guild-registry-hero > img,.guild-hall-banner > img { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; object-position: center 64%; filter: saturate(.55) contrast(1.14) brightness(.62); }
 .guild-registry-hero > div { position: absolute; inset: 0; background: linear-gradient(90deg,rgba(2,6,9,.97),rgba(2,6,9,.72) 54%,rgba(2,6,9,.18)),linear-gradient(0deg,rgba(2,6,9,.9),transparent 65%); }
@@ -3389,7 +3389,7 @@ input:focus-visible {
   .guild-war-pagination > button { width: 100%; }
 }
 
-/* Posiadłość */
+
 .property-wilderness,.property-estate { position: relative; overflow: hidden; border: 1px solid rgba(171,119,47,.4); background: #060a0d; }.property-wilderness > img,.property-estate > img { display: block; width: 100%; height: auto; aspect-ratio: 1672/941; object-fit: contain; object-position: center; }.property-wilderness article,.property-estate > article { position: relative; z-index: 2; border-top: 1px solid rgba(171,119,47,.25); background: #080d11; padding: 1.25rem clamp(1.25rem,3vw,2rem); }.property-wilderness article > span,.property-estate-copy > span { color: #b9843c; font-size: .6rem; letter-spacing: .24em; text-transform: uppercase; }.property-wilderness h2,.property-estate h2 { margin-top: .45rem; color: #eeddb9; font: 400 clamp(1.45rem,3vw,2.35rem)/1.08 'Palatino Linotype',serif; }.property-wilderness p,.property-estate-copy > p { max-width: 40rem; margin-top: .55rem; color: #a39b90; font-size: .78rem; line-height: 1.6; }.property-estate-copy > small { display: block; margin-top: .65rem; color: #7c705f; font: .6rem 'Segoe UI',sans-serif; letter-spacing: .15em; text-transform: uppercase; }
 .property-purchase-form { display: grid; grid-template-columns: .7fr 1.3fr; gap: 1rem; }.property-purchase-form label { display: grid; gap: .45rem; }.property-purchase-form label > span { color: #91816b; font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; }.property-purchase-form input,.property-purchase-form textarea { border: 1px solid rgba(151,106,43,.34); background: rgba(2,7,11,.74); padding: .75rem .85rem; color: #dcd1bd; outline: none; resize: vertical; }.property-purchase-form input:focus,.property-purchase-form textarea:focus { border-color: rgba(211,152,60,.7); }.property-purchase-form > div { grid-column: 1/-1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid rgba(151,106,43,.2); padding-top: .8rem; }.property-purchase-form > div p { color: #777067; font-size: .7rem; }
 .property-estate > article { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 2rem; }.property-level-track { display: grid; grid-template-columns: repeat(5,1.6rem); gap: .75rem; padding: .4rem; }.property-level-track i { display: grid; height: 1.6rem; width: 1.6rem; place-items: center; rotate: 45deg; border: 1px solid rgba(127,100,63,.3); background: rgba(2,6,9,.8); }.property-level-track i span { rotate: -45deg; color: #5f5a52; font: .55rem 'Segoe UI',sans-serif; }.property-level-track i.is-built { border-color: rgba(201,145,58,.65); background: rgba(91,58,20,.55); box-shadow: 0 0 8px rgba(196,119,31,.2); }.property-level-track i.is-built span { color: #dfbe7b; }
@@ -3412,7 +3412,7 @@ input:focus-visible {
 .property-decision { position: fixed; z-index: 80; inset: 0; display: grid; place-items: center; background: rgba(1,4,7,.75); padding: 1rem; backdrop-filter: blur(3px); }.property-decision .confirm-dialog { width: min(34rem,100%); box-shadow: 0 18px 60px #000; }
 @media (max-width: 700px) { .property-purchase-form { grid-template-columns: 1fr; }.property-purchase-form > div { grid-column: auto; align-items: stretch; flex-direction: column; }.property-estate > article { grid-template-columns: 1fr; gap: 1rem; }.property-level-track { grid-template-columns: repeat(5,1.3rem); gap: .65rem; justify-content: start; padding-left: .3rem; }.property-level-track i { height: 1.3rem; width: 1.3rem; }.property-restoration-grid { grid-template-columns: 1fr; }.property-level-list article { grid-template-columns: 1.7rem minmax(0,1fr); }.property-level-list article > i { grid-column: 2; } }
 
-/* Awans poziomu */
+
 .level-up-preview-backdrop {
   position: fixed;
   inset: 0;
@@ -3441,7 +3441,7 @@ input:focus-visible {
 @keyframes level-up-gain-in { from { opacity: 0; translate: 0 .65rem; } to { opacity: 1; translate: 0 0; } }
 @media (max-width: 650px) { .level-up-content h1 { font-size: clamp(2.6rem,17vw,4.2rem); }.level-up-number { width: 6.8rem; height: 6.8rem; }.level-up-number strong { font-size: 3rem; }.level-up-gains { grid-template-columns: 1fr 1fr; }.level-up-gains article { min-height: 3.8rem; }.level-up-sigil { width: 90vw; } }
 
-/* Awans — złote błogosławieństwo i prezentacja korzyści bez kafelków */
+
 .level-up-celebration {
   background:
     radial-gradient(ellipse at 50% 43%, rgba(151, 101, 31, .14) 0%, rgba(18, 14, 9, .3) 31%, transparent 61%),
@@ -4868,7 +4868,7 @@ input:focus-visible {
   .expedition-result-rewards .expedition-result-item { grid-column: 1; }
 }
 
-/* Wieloetapowe zlecenia Karczmy pod Złamanym Gryfem */
+
 .tavern-quest-sequence {
   --quest-accent: #b78a4c;
   position: fixed;
@@ -5060,7 +5060,7 @@ input:focus-visible {
   .tavern-quest-result > h1 { font-size: clamp(4rem,23vw,7rem); }
 }
 
-/* Płatne, prywatne odświeżenie dziennej oferty targowiska. */
+
 .shop-future-level-note {
   margin-top: .55rem;
   border-left: 2px solid rgba(184,128,45,.58);
@@ -5100,7 +5100,7 @@ input:focus-visible {
   .market-refresh-action .game-button { width: 100%; }
 }
 
-/* Kowal: ciężka, kamienna oprawa kuźni bez futurystycznych ornamentów. */
+
 .blacksmith-view {
   --forge-gold: #c48a32;
   --forge-ember: #a63d1f;
@@ -5494,7 +5494,7 @@ input:focus-visible {
   100% { opacity: 0; transform: translateY(-.7rem) scale(1.03); }
 }
 
-/* Ulepszanie w stylu klasycznych okien enchantowania: energia skupia się na przedmiocie. */
+
 .blacksmith-forge-animation {
   --forge-origin-y: 5.1rem;
 }
@@ -6132,7 +6132,7 @@ input:focus-visible {
   filter: drop-shadow(0 0 .4rem color-mix(in srgb, var(--gem-main) 58%, transparent));
 }
 
-/* Hierarchia szlifów: krągły → poduszkowy → owalny → koronny → pradawny. */
+
 .gem-tier-shard.blacksmith-gem-stone > i,
 .gem-tier-cut.blacksmith-gem-stone > i,
 .gem-tier-flawless.blacksmith-gem-stone > i,
@@ -6161,7 +6161,7 @@ input:focus-visible {
   filter: none;
 }
 
-/* Najniższy: prosty szlif krągły. */
+
 .gem-tier-shard.blacksmith-gem-stone > i {
   width: 1.18rem;
   height: 1.18rem;
@@ -6191,7 +6191,7 @@ input:focus-visible {
   clip-path: none;
 }
 
-/* Cushion: miękki kwadrat z zaokrąglonymi narożnikami. */
+
 .gem-tier-cut.blacksmith-gem-stone > i {
   width: 1.3rem;
   height: 1.3rem;
@@ -6221,7 +6221,7 @@ input:focus-visible {
   clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
 }
 
-/* Owal: wydłużony brylant z promienistymi fasetami. */
+
 .gem-tier-flawless.blacksmith-gem-stone > i {
   width: 1.18rem;
   height: 1.52rem;
@@ -6251,7 +6251,7 @@ input:focus-visible {
   clip-path: ellipse(49% 50% at 50% 50%);
 }
 
-/* Szlif koronny: symetryczny kwadrat z głębokimi, schodkowymi fasetami. */
+
 .gem-tier-royal.blacksmith-gem-stone > i {
   width: 1.42rem;
   height: 1.42rem;
@@ -6278,7 +6278,7 @@ input:focus-visible {
   clip-path: polygon(21% 0, 79% 0, 100% 21%, 100% 79%, 79% 100%, 21% 100%, 0 79%, 0 21%);
 }
 
-/* Najwyższy: wydłużony szlif pradawny z potrójną oprawą stopniową. */
+
 .gem-tier-ancient.blacksmith-gem-stone {
   filter:
     drop-shadow(0 0 .34rem var(--gem-main))
@@ -6606,9 +6606,9 @@ input:focus-visible {
 .item-icon-bracelet { background-position: 25% 100%; }
 .item-icon-brooch { background-position: 50% 100%; }
 
-/* Korekty optycznego środka renderów w komórkach atlasów. Sam kwadrat
-   sprite'a jest wycentrowany matematycznie, ale nieregularne sylwetki
-   przedmiotów wymagały kompensacji ich przezroczystych marginesów. */
+
+
+
 .item-icon-standard.item-icon-sword { --icon-shift-x: -2%; --icon-shift-y: -1%; }
 .item-icon-standard.item-icon-axe { --icon-shift-x: -3%; --icon-shift-y: -2%; }
 .item-icon-standard.item-icon-dagger { --icon-shift-y: -1.5%; }
@@ -7278,7 +7278,7 @@ input:focus-visible {
   }
 }
 
-/* Portrety dark fantasy — jedna kuta rama, heraldyka skupiona wokół klejnotu. */
+
 .hero-portrait-system {
   --frame-metal: #77736a;
   --frame-metal-bright: #aaa397;
@@ -7531,7 +7531,7 @@ input:focus-visible {
   .hero-frame-rep-min-12 .hero-frame-aura { animation: none; }
 }
 
-/* Ciężka, rzeźbiona listwa metalowa — inspiracja klasycznymi interfejsami RPG. */
+
 .hero-frame-metal-shadow {
   fill: none;
   stroke: #090a09;
@@ -7582,7 +7582,7 @@ input:focus-visible {
   stroke-width: 1.15;
 }
 
-/* Arena: uproszczone wejście, rejestr Koloseum i wyraźne nagrody rangowe */
+
 .arena-reroll-control {
   display: inline-flex;
   align-items: center;
@@ -7906,7 +7906,7 @@ input:focus-visible {
   outline: 1px solid rgba(101, 171, 166, .24);
 }
 
-/* Każda ranga, w tym startowa, ma widoczne obramowanie portretu. */
+
 .hero-rail[class*='arena-profile-frame-'] .hero-portrait-frame::after {
   position: absolute;
   z-index: 3;
@@ -8098,7 +8098,7 @@ input:focus-visible {
   }
 }
 
-/* Kontekstowe komunikaty akcji — dymek wychodzi bezpośrednio z kontrolki. */
+
 .action-feedback-anchor {
   position: relative;
 }
@@ -8194,7 +8194,7 @@ input:focus-visible {
   to { opacity: 1; transform: translate(-50%, 0); filter: blur(0); }
 }
 
-/* Potwierdzenie zakończonej akcji — stałe miejsce, niezależne od przewinięcia modułu. */
+
 .action-event-toast {
   position: fixed;
   z-index: 220;
@@ -8294,7 +8294,7 @@ input:focus-visible {
 
 .action-event-toast-error small { color: #bd6659; }
 
-/* Wspólna, warstwowa oprawa portretów: Koloseum = materiał, reputacja = ornament. */
+
 .hero-portrait-system {
   --frame-metal: #777772;
   --frame-metal-bright: #b4b1a7;
@@ -8516,7 +8516,7 @@ input:focus-visible {
     0 0 1.5rem color-mix(in srgb, var(--frame-alignment) 48%, transparent);
 }
 
-/* Ostatnie progi zachowujÄ… dwa rozpoznawalne tony zamiast jednolitej poĹ›wiaty. */
+
 .hero-frame-alignment-good.hero-frame-rep-13 .hero-frame-aura {
   border-color: rgba(244, 218, 132, .82);
   box-shadow:
@@ -8582,7 +8582,7 @@ input:focus-visible {
   }
 }
 
-/* Profil i rangi Koloseum */
+
 .arena-entry-cost {
   display: block;
   margin-top: .65rem;
@@ -9161,7 +9161,7 @@ input:focus-visible {
   }
 }
 
-/* Globalna korekta dostępności i czytelności typografii */
+
 :root {
   --text-ui-micro: .72rem;
   --text-ui-caption: .78rem;
@@ -9241,7 +9241,7 @@ time {
   line-height: 1.25;
 }
 
-/* Metadane i etykiety wspólne dla modułów */
+
 .arena-gate-copy p,
 .arena-combatant-copy > span,
 .arena-opponent-search > div:nth-child(2) > span,
@@ -9274,7 +9274,7 @@ time {
   line-height: 1.35;
 }
 
-/* Gildia */
+
 .guild-browser article > div > span,
 .guild-roster article > em,
 .guild-war-status span {
@@ -9319,7 +9319,7 @@ time {
   vertical-align: baseline;
 }
 
-/* Posiadłość i wyprawy */
+
 .property-wilderness p,
 .property-estate-copy > p,
 .property-purchase-form > div p,
@@ -9357,7 +9357,7 @@ time {
   line-height: 1.3;
 }
 
-/* Arena i ekrany pełnoekranowe */
+
 .arena-waiting p,
 .arena-fighter-identity > span,
 .arena-combat-log-entry span,
@@ -9378,7 +9378,7 @@ time {
   line-height: 1.4;
 }
 
-/* Biegłość, porównywarka i drobne dane przedmiotów */
+
 .weapon-expertise-mark {
   font-size: .6rem;
 }
@@ -9435,7 +9435,7 @@ time {
   }
 }
 
-/* Lokalne wyjątki wykryte podczas audytu wszystkich modułów */
+
 .arena-combatant-copy dt,
 .arena-challenge,
 .arena-versus em,
@@ -9516,7 +9516,7 @@ time {
   align-items: center;
 }
 
-/* Czytelność panelu bohatera i kart przedmiotów */
+
 .hero-rail {
   position: relative;
   z-index: 12;
@@ -9606,7 +9606,7 @@ time {
   white-space: normal;
 }
 
-/* Dobór rywala bez redundantnego panelu */
+
 .arena-opponent-toolbar {
   display: flex;
   justify-content: center;
@@ -9683,7 +9683,7 @@ time {
   .tavern-stage-choice { grid-template-columns: 3.1rem minmax(0,1fr); }
 }
 
-/* Ostateczny układ aktywnej biegłości w panelu bohatera */
+
 .hero-stat-row dt {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -9734,7 +9734,7 @@ time {
   font-size: .72rem;
 }
 
-/* Panel kończy się na statystykach i podąża za przewijaniem strony */
+
 @media (min-width: 1024px) {
   .game-sidebar {
     position: sticky;
@@ -9760,7 +9760,7 @@ time {
   }
 }
 
-/* Zdobyty przedmiot tworzy osobny, centralny rząd pod nagrodami wyprawy */
+
 .expedition-reward-cascade .reward-cascade-item {
   display: grid;
   width: min(38rem, 100%);
@@ -9804,7 +9804,7 @@ time {
 
 .expedition-reward-cascade .reward-cascade-item .reward-cascade-detail-empty { display: none; }
 
-/* Narzędzia kont testowych — osobna kolumna na szerokich ekranach, zwijany panel na mniejszych. */
+
 .test-tools-panel {
   position: fixed;
   z-index: 70;
@@ -9962,7 +9962,7 @@ time {
 .test-tools-notice-error { background: rgba(123, 38, 34, .14); color: #df827a; }
 .test-tools-working { color: #c89b55; }
 
-/* Zbrojownia — osobna sakwa klejnotów z pełnym podglądem zapasów i działania. */
+
 .gem-satchel-panel > div:last-child {
   padding: .9rem;
 }
@@ -10062,7 +10062,7 @@ time {
   .gem-satchel-icon { width: 3.2rem; height: 3.2rem; }
 }
 
-/* Plecak w układzie klasycznego RPG: zwarta siatka, wyposażenie i jeden panel szczegółów. */
+
 .backpack-shell {
   border: 1px solid rgba(177, 128, 57, .34);
   background:
@@ -10330,7 +10330,7 @@ time {
   .backpack-details-actions { flex-direction: column; }
 }
 
-/* Karta bohatera — paper doll z rozmieszczonymi slotami w stylu klasycznych RPG. */
+
 .character-loadout-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(19rem, .38fr);
@@ -10523,7 +10523,7 @@ time {
   white-space: normal;
 }
 
-/* Arena: stała scena losowania oraz centralna stawka pojedynku */
+
 .arena-opponent-viewport {
   display: grid;
   height: 17.5rem;
@@ -10816,7 +10816,7 @@ time {
   color: #827c74;
 }
 
-/* Twierdza — centrum dowodzenia */
+
 .fortress-overview {
   display: grid;
   gap: 1rem;
@@ -11100,7 +11100,7 @@ time {
   .fortress-counsel dl { grid-template-columns: 1fr; }
 }
 
-/* Nowe otwarcie Twierdzy — bez sylwetki i bez sloganu */
+
 .fortress-hall {
   position: relative;
   display: grid;
@@ -11283,14 +11283,14 @@ time {
   .fortress-counsel dl { grid-template-columns: 1fr; }
 }
 
-/* Arena: bezpieczne pole dla dolnych fragmentów liter i stabilne przejścia */
+
 .arena-fighter-identity h2,
 .arena-combatant-copy h3 {
   padding-bottom: .14em;
   line-height: 1.22;
 }
 
-/* Karczma: czytelny porządek opowieści, zagrożenia i przygotowania */
+
 .tavern-stage-combat .tavern-encounter-intro,
 .tavern-stage-combat .tavern-decision-trail,
 .tavern-stage-combat .tavern-enemy-dossier,
@@ -11395,7 +11395,7 @@ time {
   align-items: stretch;
 }
 
-/* Panel statystyk: stałe kolumny bez nachodzenia wartości */
+
 .hero-stat-row {
   min-height: 3rem;
   grid-template-columns: 3.25rem minmax(0, 1fr) minmax(2.75rem, auto) 1.45rem;
@@ -11425,7 +11425,7 @@ time {
   line-height: 1;
 }
 
-/* Biegłość: bez rombu, pełna nazwa broni i jeden wiersz nagłówka */
+
 .weapon-expertise,
 .weapon-expertise-compact {
   grid-template-columns: minmax(0, 1fr);
@@ -11484,7 +11484,7 @@ time {
   font-size: .66rem;
 }
 
-/* Plecak: jednakowa wysokość kart, dwuwierszowe nazwy i brak kolizji cech */
+
 .inventory-grid {
   align-items: stretch;
   grid-auto-rows: 1fr;

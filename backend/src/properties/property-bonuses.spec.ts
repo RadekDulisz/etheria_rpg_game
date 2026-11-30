@@ -34,9 +34,9 @@ describe('calculatePropertyBonuses', () => {
 
 describe('calculateRestorationGoldCost', () => {
   it('zmniejsza poprzedni koszt rytualu o polowe i zaokragla w gore', () => {
-    // Poprzednio: 10 + 5 * 3 + 1 * 15 = 40.
+
     expect(calculateRestorationGoldCost(5, 1)).toBe(20);
-    // Poprzednio: 10 + 6 * 3 + 3 * 15 = 73.
+
     expect(calculateRestorationGoldCost(6, 3)).toBe(37);
   });
 });

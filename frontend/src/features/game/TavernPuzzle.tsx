@@ -243,7 +243,7 @@ function MillMechanism({ disabled, resolving, onResolve }: { disabled: boolean; 
 }
 
 function randomMillOffset(): number {
-  // Każda próba zaczyna się poza polem celu, ale nigdy w tym samym miejscu.
+
   return 58 + Math.random() * 244;
 }
 
